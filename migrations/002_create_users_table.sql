@@ -1,0 +1,12 @@
+CREATE TABLE users (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    email VARCHAR(255) UNIQUE NOT NULL,
+    
+    password_hash TEXT,
+    google_id VARCHAR(255) UNIQUE,
+    
+    role VARCHAR(20) DEFAULT 'user' NOT NULL CHECK(role IN ('user', 'admin')),
+    
+    created_at TIMESTAMP NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMP NOT NULL DEFAULT NOW()
+)
